@@ -1,0 +1,154 @@
+/* scratch.css — custom stylesheet for Ironman scratch page */
+
+/* === 1. Base / Body === */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Georgia', serif;
+  background-color: #0d1b2a;
+  color: #e8e8e8;
+}
+
+/* === 2. Navigation === */
+#top-nav {
+  background-color: #cc0000;
+  padding: 12px 24px;
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+#top-nav a {
+  color: #ffffff;
+  text-decoration: none;
+  font-family: 'Arial', sans-serif;
+  font-size: 0.95rem;
+  font-weight: bold;
+  letter-spacing: 0.05em;
+}
+
+#top-nav a:hover {
+  text-decoration: underline;
+  color: #ffd700;
+}
+
+/* === 3. Hero Section === */
+#hero {
+  background: linear-gradient(135deg, #cc0000 0%, #0d1b2a 60%);
+  text-align: center;
+  padding: 80px 20px 60px;
+}
+
+#hero h1 {
+  font-family: 'Georgia', serif;
+  font-size: 3.5rem;
+  color: #ffffff;
+  letter-spacing: 0.1em;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.subtitle {
+  font-family: 'Arial', sans-serif;
+  font-size: 1.2rem;
+  color: #ffd700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* === 4. Content Sections (divs for positioning) === */
+.section {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 50px 30px;
+  border-bottom: 1px solid #2a3a4a;
+}
+
+.section h2 {
+  font-family: 'Georgia', serif;
+  font-size: 2rem;
+  color: #cc0000;
+  margin-bottom: 16px;
+}
+
+.section p {
+  line-height: 1.8;
+  font-size: 1.05rem;
+  color: #d0d8e0;
+}
+
+/* === 5. Lists === */
+.outer-list {
+  font-family: 'Arial', sans-serif;
+  font-size: 1rem;
+  line-height: 1.9;
+  color: #e0e8f0;
+  padding-left: 24px;
+}
+
+.outer-list > li {
+  margin-bottom: 14px;
+}
+
+.inner-list {
+  margin-top: 6px;
+  padding-left: 20px;
+  color: #aabccc;
+  list-style-type: disc;
+}
+
+/* === 6. Logo image === */
+.logo-img {
+  display: block;
+  max-width: 220px;
+  margin: 20px auto 0;
+  filter: brightness(0) invert(1);
+}
+
+/* === 7. Video wrapper div === */
+.video-wrapper {
+  position: relative;
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+  margin-top: 20px;
+}
+
+.video-wrapper iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 6px;
+}
+
+/* === 8. Tableau wrapper div === */
+.tableau-wrapper {
+  margin-top: 20px;
+  border: 2px solid #cc0000;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+/* === 9. Footer nav div === */
+#footer-nav {
+  background-color: #0a1420;
+  text-align: center;
+  padding: 24px;
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+#footer-nav a {
+  color: #ffd700;
+  font-family: 'Arial', sans-serif;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+#footer-nav a:hover {
+  text-decoration: underline;
+}

@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>70.3 Race Planner</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #0d1b2a;
+      color: #e8e8e8;
+      min-height: 100vh;
+    }
+
+    nav {
+      background: #cc0000;
+      padding: 12px 24px;
+      display: flex;
+      gap: 20px;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 0.9rem;
+    }
+    nav a:hover { color: #ffd700; }
+
+    .hero {
+      background: linear-gradient(135deg, #cc0000, #0d1b2a 70%);
+      text-align: center;
+      padding: 50px 20px 40px;
+    }
+    .hero h1 { font-size: 2.5rem; color: white; letter-spacing: 0.08em; }
+    .hero p { color: #ffd700; margin-top: 8px; font-size: 1rem; letter-spacing: 0.1em; }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    .card {
+      background: #162233;
+      border-radius: 10px;
+      padding: 28px;
+      margin-bottom: 24px;
+      border-left: 4px solid #cc0000;
+    }
+
+    .card h2 {
+      color: #cc0000;
+      font-size: 1.3rem;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .discipline-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      color: #99aabb;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      background: #0d1b2a;
+      border: 1px solid #2a3a4a;
+      border-radius: 6px;
+      color: #e8e8e8;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input:focus, select:focus { border-color: #cc0000; }
+
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      background: #cc0000;
+      color: white;
+      font-size: 1.1rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: background 0.2s;
+      margin-top: 10px;
+    }
+    .btn:hover { background: #aa0000; }
+
+    #results { display: none; }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .result-box {
+      background: #0d1b2a;
+      border-radius: 8px;
+      padding: 18px;
+      text-align: center;
+      border-top: 3px solid #cc0000;
+    }
+    .result-box .emoji { font-size: 1.8rem; }
+    .result-box .label { font-size: 0.75rem; color: #99aabb; text-transform: uppercase; margin: 6px 0 4px; }
+    .result-box .time { font-size: 1.4rem; color: #ffd700; font-weight: bold; }
+    .result-box .pace { font-size: 0.8rem; color: #aabccc; margin-top: 4px; }
+
+    .total-box {
+      background: linear-gradient(135deg, #cc0000, #880000);
+      border-radius: 10px;
+      padding: 24px;
+      text-align: center;
+    }
+    .total-box .total-label { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.1em; color: #ffcccc; }
+    .total-box .total-time { font-size: 3rem; font-weight: bold; color: white; letter-spacing: 0.05em; }
+    .total-box .qualifier { font-size: 0.85rem; color: #ffaaaa; margin-top: 6px; }
+
+    .tips-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .tip {
+      background: #0d1b2a;
+      border-radius: 6px;
+      padding: 14px;
+      font-size: 0.85rem;
+      color: #aabccc;
+      border-left: 3px solid #2a3a4a;
+    }
+    .tip strong { color: #e8e8e8; display: block; margin-bottom: 4px; }
+
+    .transition-note {
+      font-size: 0.8rem;
+      color: #667788;
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    .footer { text-align: center; padding: 30px; color: #445566; font-size: 0.8rem; }
+    .footer a { color: #ffd700; text-decoration: none; }
+
+    @media (max-width: 600px) {
+      .discipline-grid, .result-grid, .tips-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html">🏠 Home</a>
+  <a href="scratch.html">🏊 Ironman Page</a>
+  <a href="resume.html">📄 Résumé</a>
+</nav>
+
+<div class="hero">
+  <h1>⚡ 70.3 Race Planner</h1>
+  <p>Enter your target paces — get your predicted finish time</p>
+</div>
+
+<div class="container">
+
+  <!-- Swim Input -->
+  <div class="card">
+    <h2>🏊 Swim — 1.2 Miles (1.9 km)</h2>
+    <div class="discipline-grid">
+      <div>
+        <label>Pace per 100m (mm:ss)</label>
+        <input type="text" id="swimPace" placeholder="e.g. 2:00" />
+      </div>
+      <div>
+        <label>Wetsuit?</label>
+        <select id="wetsuit">
+          <option value="0">No wetsuit</option>
+          <option value="-60">Yes — wetsuit legal (~1 min faster)</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- T1 -->
+  <div class="card">
+    <h2>⏱️ T1 — Swim to Bike Transition</h2>
+    <div class="discipline-grid">
+      <div>
+        <label>Estimated T1 time (mm:ss)</label>
+        <input type="text" id="t1" placeholder="e.g. 3:30" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Bike Input -->
+  <div class="card">
+    <h2>🚴 Bike — 56 Miles (90 km)</h2>
+    <div class="discipline-grid">
+      <div>
+        <label>Average speed (mph)</label>
+        <input type="text" id="bikeSpeed" placeholder="e.g. 18" />
+      </div>
+      <div>
+        <label>Course profile</label>
+        <select id="bikeTerrain">
+          <option value="0">Flat</option>
+          <option value="300">Rolling hills (~5 min penalty)</option>
+          <option value="600">Hilly (~10 min penalty)</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- T2 -->
+  <div class="card">
+    <h2>⏱️ T2 — Bike to Run Transition</h2>
+    <div class="discipline-grid">
+      <div>
+        <label>Estimated T2 time (mm:ss)</label>
+        <input type="text" id="t2" placeholder="e.g. 2:00" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Run Input -->
+  <div class="card">
+    <h2>🏃 Run — 13.1 Miles (21.1 km)</h2>
+    <div class="discipline-grid">
+      <div>
+        <label>Pace per mile (mm:ss)</label>
+        <input type="text" id="runPace" placeholder="e.g. 9:30" />
+      </div>
+      <div>
+        <label>Fatigue factor</label>
+        <select id="fatigue">
+          <option value="1.0">Feeling strong (no adjustment)</option>
+          <option value="1.05">Some fatigue (~5% slower off bike)</option>
+          <option value="1.10">Significant fatigue (~10% slower)</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <button class="btn" onclick="calculate()">🏁 Calculate My Finish Time</button>
+
+  <!-- Results -->
+  <div id="results">
+    <br/>
+    <div class="result-grid">
+      <div class="result-box">
+        <div class="emoji">🏊</div>
+        <div class="label">Swim</div>
+        <div class="time" id="swimTime">—</div>
+        <div class="pace" id="swimPaceDisplay"></div>
+      </div>
+      <div class="result-box">
+        <div class="emoji">🚴</div>
+        <div class="label">Bike</div>
+        <div class="time" id="bikeTime">—</div>
+        <div class="pace" id="bikePaceDisplay"></div>
+      </div>
+      <div class="result-box">
+        <div class="emoji">🏃</div>
+        <div class="label">Run</div>
+        <div class="time" id="runTime">—</div>
+        <div class="pace" id="runPaceDisplay"></div>
+      </div>
+    </div>
+    <p class="transition-note" id="transNote"></p>
+    <br/>
+    <div class="total-box">
+      <div class="total-label">Predicted Finish Time</div>
+      <div class="total-time" id="totalTime">—</div>
+      <div class="qualifier" id="qualifierText"></div>
+    </div>
+
+    <div class="tips-grid">
+      <div class="tip"><strong>Swim Tip</strong>Sight every 10 strokes in open water. Draft off faster swimmers' feet in the first 400m.</div>
+      <div class="tip"><strong>Bike Tip</strong>Keep watts steady — don't blow up chasing fast cyclists. Eat every 20-30 min.</div>
+      <div class="tip"><strong>Run Tip</strong>First 3 miles should feel embarrassingly easy. Your legs will thank you at mile 10.</div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  Built for the 70.3 journey ·
+  <a href="scratch.html">Learn About Ironman</a> ·
+  <a href="index.html">Home</a>
+</div>
+
+<script>
+  function parsePace(str) {
+    // Returns total seconds from "mm:ss"
+    if (!str || !str.includes(':')) return null;
+    const parts = str.trim().split(':');
+    if (parts.length !== 2) return null;
+    const m = parseInt(parts[0]);
+    const s = parseInt(parts[1]);
+    if (isNaN(m) || isNaN(s)) return null;
+    return m * 60 + s;
+  }
+
+  function formatTime(totalSeconds) {
+    const h = Math.floor(totalSeconds / 3600);
+    const m = Math.floor((totalSeconds % 3600) / 60);
+    const s = Math.round(totalSeconds % 60);
+    if (h > 0) return `${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    return `${m}:${String(s).padStart(2,'0')}`;
+  }
+
+  function calculate() {
+    // Swim: 1.9km = 19 x 100m
+    const swimPaceSec = parsePace(document.getElementById('swimPace').value);
+    const wetsuitBonus = parseInt(document.getElementById('wetsuit').value);
+    if (!swimPaceSec) { alert('Please enter a valid swim pace (e.g. 2:00)'); return; }
+    const swimSec = (swimPaceSec * 19) + wetsuitBonus;
+
+    // T1
+    const t1Sec = parsePace(document.getElementById('t1').value) || 210;
+
+    // Bike: 56 miles
+    const bikeSpeedMph = parseFloat(document.getElementById('bikeSpeed').value);
+    const bikePenalty = parseInt(document.getElementById('bikeTerrain').value);
+    if (isNaN(bikeSpeedMph) || bikeSpeedMph <= 0) { alert('Please enter a valid bike speed (e.g. 18)'); return; }
+    const bikeSec = (56 / bikeSpeedMph) * 3600 + bikePenalty;
+
+    // T2
+    const t2Sec = parsePace(document.getElementById('t2').value) || 120;
+
+    // Run: 13.1 miles
+    const runPaceSec = parsePace(document.getElementById('runPace').value);
+    const fatigue = parseFloat(document.getElementById('fatigue').value);
+    if (!runPaceSec) { alert('Please enter a valid run pace (e.g. 9:30)'); return; }
+    const adjustedRunPace = runPaceSec * fatigue;
+    const runSec = adjustedRunPace * 13.1;
+
+    const totalSec = swimSec + t1Sec + bikeSec + t2Sec + runSec;
+
+    document.getElementById('swimTime').textContent = formatTime(swimSec);
+    document.getElementById('swimPaceDisplay').textContent = `${formatTime(swimPaceSec)}/100m`;
+
+    document.getElementById('bikeTime').textContent = formatTime(bikeSec);
+    document.getElementById('bikePaceDisplay').textContent = `${bikeSpeedMph} mph avg`;
+
+    document.getElementById('runTime').textContent = formatTime(runSec);
+    document.getElementById('runPaceDisplay').textContent = `${formatTime(Math.round(adjustedRunPace))}/mi adjusted`;
+
+    document.getElementById('transNote').textContent =
+      `Transitions: T1 ${formatTime(t1Sec)} + T2 ${formatTime(t2Sec)}`;
+
+    document.getElementById('totalTime').textContent = formatTime(totalSec);
+
+    const totalMin = totalSec / 60;
+    let qualifier = '';
+    if (totalMin < 240) qualifier = '🔥 Sub-4 hours — elite territory!';
+    else if (totalMin < 300) qualifier = '⭐ Sub-5 hours — highly competitive finish';
+    else if (totalMin < 360) qualifier = '💪 Sub-6 hours — solid age group time';
+    else if (totalMin < 420) qualifier = '🎯 Sub-7 hours — great finish for most athletes';
+    else qualifier = '🏅 You crossed the finish line — that\'s what matters!';
+    document.getElementById('qualifierText').textContent = qualifier;
+
+    document.getElementById('results').style.display = 'block';
+    document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>

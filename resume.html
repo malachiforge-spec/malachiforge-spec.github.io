@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Résumé — Malachi Forge</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet"/>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background: #f8f9fa; }
+    .navbar-custom { background: #1a1a2e !important; }
+    .navbar-custom .nav-link { color: #a0b8d8 !important; }
+    .navbar-custom .nav-link:hover { color: #e94560 !important; }
+    .navbar-brand { color: white !important; font-weight: 700; font-size: 1.3rem; }
+
+    .resume-header {
+      background: linear-gradient(135deg, #1a1a2e, #0f3460);
+      color: white;
+      padding: 60px 0 50px;
+      text-align: center;
+    }
+    .resume-header h1 { font-size: 2.8rem; font-weight: 700; }
+    .resume-header .tagline { color: #a0b8d8; font-size: 1.1rem; }
+    .contact-chips a {
+      display: inline-block;
+      margin: 4px 6px;
+      color: #e94560;
+      text-decoration: none;
+      background: rgba(255,255,255,0.08);
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+    }
+
+    .resume-body { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 40px 0 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #e94560;
+    }
+    .section-header i { color: #e94560; font-size: 1.4rem; }
+    .section-header h2 { margin: 0; font-size: 1.4rem; font-weight: 700; color: #1a1a2e; }
+
+    .resume-item { margin-bottom: 28px; }
+    .resume-item .position { font-weight: 700; font-size: 1.05rem; color: #1a1a2e; }
+    .resume-item .org-date {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      color: #555;
+      font-size: 0.9rem;
+      margin: 2px 0 8px;
+    }
+    .resume-item .org { color: #e94560; font-weight: 600; }
+    .resume-item ul { padding-left: 20px; color: #444; font-size: 0.95rem; line-height: 1.7; }
+
+    .skill-category { margin-bottom: 16px; }
+    .skill-category .cat-name {
+      font-weight: 700; color: #1a1a2e; font-size: 0.9rem;
+      text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px;
+    }
+    .skill-pill {
+      display: inline-block; background: #f0f4ff; color: #1a1a2e;
+      border-radius: 14px; padding: 4px 14px; font-size: 0.82rem; margin: 3px; font-weight: 500;
+    }
+
+    .award-item { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 14px; }
+    .award-item i { color: #e94560; font-size: 1.3rem; margin-top: 2px; }
+
+    footer { background: #1a1a2e; color: #a0b8d8; text-align: center; padding: 28px; }
+    footer a { color: #e94560; text-decoration: none; }
+
+    @media print {
+      nav, footer { display: none; }
+      .resume-header { background: #1a1a2e !important; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-custom">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">Malachi Forge</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navContent">
+      <span class="navbar-toggler-icon" style="filter:invert(1)"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navContent">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link active" href="resume.html">Résumé</a></li>
+        <li class="nav-item"><a class="nav-link" href="scratch.html">Ironman</a></li>
+        <li class="nav-item"><a class="nav-link" href="app.html">Pace Calculator</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="resume-header">
+  <h1>Malachi Forge</h1>
+  <p class="tagline mt-2">Neuroscience & Business · Pre-Dental · BYU</p>
+  <div class="contact-chips mt-3">
+    <a href="https://linkedin.com/in/malachiforge" target="_blank"><i class="bi bi-linkedin"></i> LinkedIn</a>
+    <a href="https://github.com/malachiforge-spec" target="_blank"><i class="bi bi-github"></i> GitHub</a>
+  </div>
+</div>
+
+<div class="resume-body">
+
+  <!-- Education -->
+  <div class="section-header">
+    <i class="bi bi-mortarboard-fill"></i>
+    <h2>Education</h2>
+  </div>
+
+  <div class="resume-item">
+    <div class="position">Bachelor of Science — Neuroscience &nbsp;|&nbsp; Minor: Business</div>
+    <div class="org-date">
+      <span class="org">Brigham Young University · Provo, UT</span>
+      <span>Expected May 2027</span>
+    </div>
+    <ul>
+      <li>Pre-dental track with coursework in biology, chemistry, and neuroscience</li>
+      <li>Relevant coursework: Cognitive Neuroscience, Statistics, Data Analysis, Web Development, Business Management</li>
+    </ul>
+  </div>
+
+  <!-- Experience -->
+  <div class="section-header">
+    <i class="bi bi-briefcase-fill"></i>
+    <h2>Experience</h2>
+  </div>
+
+  <div class="resume-item">
+    <div class="position">Research Assistant</div>
+    <div class="org-date">
+      <span class="org">CHEERS Lab · Brigham Young University · Provo, UT</span>
+      <span>2024 – Present</span>
+    </div>
+    <ul>
+      <li>Conduct cognitive neuroscience research on eating behavior and inhibitory control using EEG/ERP methodology</li>
+      <li>Administer food-based go/no-go paradigms and analyze N2/P3 ERP components related to cognitive control</li>
+      <li>Contribute to manuscript development including structured literature review and introduction drafting</li>
+      <li>Process and interpret Dutch Eating Behavior Questionnaire (DEBQ) participant data</li>
+    </ul>
+  </div>
+
+  <div class="resume-item">
+    <div class="position">Dental Office Assistant</div>
+    <div class="org-date">
+      <span class="org">[Dental Practice Name] · [City, State]</span>
+      <span>2022 – 2024</span>
+    </div>
+    <ul>
+      <li>Supported front-office and clinical operations at a general dental practice for two years</li>
+      <li>Assisted with patient intake, scheduling, and record management across a high-volume patient roster</li>
+      <li>Gained direct clinical exposure to procedures and patient care, reinforcing pre-dental career goals</li>
+      <li>Developed strong patient communication and office workflow skills in a professional healthcare setting</li>
+    </ul>
+  </div>
+
+  <div class="resume-item">
+    <div class="position">Volunteer Missionary</div>
+    <div class="org-date">
+      <span class="org">The Church of Jesus Christ of Latter-day Saints · Melbourne, Australia</span>
+      <span>2020 – 2022</span>
+    </div>
+    <ul>
+      <li>Served a full-time two-year mission representing the Church in Melbourne, Australia</li>
+      <li>Led and coordinated a team of missionaries, managing schedules, goal-setting, and community outreach</li>
+      <li>Developed cross-cultural communication skills and resilience while engaging diverse communities</li>
+      <li>Demonstrated discipline, leadership, and the ability to thrive independently in a foreign country</li>
+    </ul>
+  </div>
+
+  <!-- Licenses & Certifications -->
+  <div class="section-header">
+    <i class="bi bi-patch-check-fill"></i>
+    <h2>Licenses &amp; Certifications</h2>
+  </div>
+
+  <div class="resume-item">
+    <div class="position">Securities Industry Essentials (SIE) Exam — Passed</div>
+    <div class="org-date">
+      <span class="org">FINRA</span>
+    </div>
+  </div>
+
+  <div class="resume-item">
+    <div class="position">Series 65 — Uniform Investment Adviser Law Exam — Passed</div>
+    <div class="org-date">
+      <span class="org">FINRA / NASAA</span>
+    </div>
+    <ul>
+      <li>Qualified as an Investment Adviser Representative under state securities law</li>
+    </ul>
+  </div>
+
+  <!-- Skills -->
+  <div class="section-header">
+    <i class="bi bi-tools"></i>
+    <h2>Skills</h2>
+  </div>
+
+  <div class="skill-category">
+    <div class="cat-name">Data & Analysis</div>
+    <span class="skill-pill">Excel (Solver, PivotTables)</span>
+    <span class="skill-pill">Tableau</span>
+    <span class="skill-pill">SPSS</span>
+    <span class="skill-pill">Statistics</span>
+    <span class="skill-pill">ANOVA &amp; Regression</span>
+    <span class="skill-pill">Linear Programming</span>
+  </div>
+
+  <div class="skill-category">
+    <div class="cat-name">Technology</div>
+    <span class="skill-pill">HTML / CSS / JavaScript</span>
+    <span class="skill-pill">GitHub Pages</span>
+    <span class="skill-pill">Microsoft Office Suite</span>
+    <span class="skill-pill">Data Visualization</span>
+  </div>
+
+  <div class="skill-category">
+    <div class="cat-name">Research & Science</div>
+    <span class="skill-pill">EEG / ERP Methods</span>
+    <span class="skill-pill">Scientific Writing</span>
+    <span class="skill-pill">Literature Review</span>
+    <span class="skill-pill">Human Subjects Research</span>
+  </div>
+
+  <div class="skill-category">
+    <div class="cat-name">Finance & Business</div>
+    <span class="skill-pill">Investment Adviser (Series 65)</span>
+    <span class="skill-pill">Securities (SIE)</span>
+    <span class="skill-pill">Business Management</span>
+    <span class="skill-pill">Financial Analysis</span>
+  </div>
+
+  <!-- Honors & Activities -->
+  <div class="section-header">
+    <i class="bi bi-trophy-fill"></i>
+    <h2>Honors &amp; Activities</h2>
+  </div>
+
+  <div class="award-item">
+    <i class="bi bi-globe2"></i>
+    <div>
+      <strong>International Background — England</strong><br>
+      <span class="text-muted">Born and raised in England; brings multicultural perspective to academic and professional work</span>
+    </div>
+  </div>
+
+  <div class="award-item">
+    <i class="bi bi-activity"></i>
+    <div>
+      <strong>Half Ironman 70.3 — In Training</strong><br>
+      <span class="text-muted">Target race: May 2027 · 1.2mi swim · 56mi bike · 13.1mi run · Training at elevation in Utah</span>
+    </div>
+  </div>
+
+  <div class="award-item">
+    <i class="bi bi-heart-fill"></i>
+    <div>
+      <strong>Pre-Dental Society / Shadowing</strong><br>
+      <span class="text-muted">Pursuing dental school admissions with clinical dental office experience and neuroscience foundation</span>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p>&copy; 2026 Malachi Forge · <a href="index.html">Home</a> · <a href="scratch.html">Ironman Page</a> · <a href="app.html">Pace Calculator</a></p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

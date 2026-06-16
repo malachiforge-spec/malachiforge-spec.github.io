@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>The Ironman Journey</title>
+  <link rel="stylesheet" href="scratch.css" />
+</head>
+<body>
+
+  <!-- Navigation back to professional pages -->
+  <nav id="top-nav">
+    <a href="index.html">🏠 Home</a>
+    <a href="resume.html">📄 Résumé</a>
+    <a href="app.html">⚡ Pace Calculator</a>
+    <a href="#triathlon-anchor">Jump to Training</a>
+  </nav>
+
+  <!-- Hero -->
+  <div id="hero">
+    <h1>The Road to 70.3</h1>
+    <p class="subtitle">Swim. Bike. Run. Suffer. Repeat.</p>
+  </div>
+
+  <!-- What is a Half Ironman -->
+  <div class="section" id="what-is">
+    <h2>What Is a Half Ironman?</h2>
+    <p>
+      A Half Ironman 70.3 is one of the most demanding single-day endurance events in the world.
+      The "70.3" refers to the total race distance in miles: 1.2 miles of open water swimming,
+      56 miles of cycling, and 13.1 miles of running — all back to back, with no breaks.
+    </p>
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/IRONMAN_70.3_logo.svg/1200px-IRONMAN_70.3_logo.svg.png"
+         alt="Ironman 70.3 Logo" class="logo-img" />
+  </div>
+
+  <!-- The Three Disciplines -->
+  <div class="section" id="disciplines">
+    <h2>The Three Disciplines</h2>
+    <ol class="outer-list">
+      <li>
+        <strong>Swim (1.2 miles)</strong>
+        <ul class="inner-list">
+          <li>Open water — no lane lines, no walls to push off</li>
+          <li>Wetsuit legal in most conditions (water below 76.1°F)</li>
+          <li>Mass start or rolling start depending on race</li>
+        </ul>
+      </li>
+      <li>
+        <strong>Bike (56 miles)</strong>
+        <ul class="inner-list">
+          <li>Road bike or triathlon-specific TT bike</li>
+          <li>Drafting is not allowed — maintain 12m gap</li>
+          <li>Nutrition strategy is critical here</li>
+        </ul>
+      </li>
+      <li>
+        <strong>Run (13.1 miles)</strong>
+        <ul class="inner-list">
+          <li>A half-marathon on already-tired legs</li>
+          <li>Pacing is everything — don't go out too hot</li>
+          <li>The finish line chute is the sweetest thing you'll ever experience</li>
+        </ul>
+      </li>
+    </ol>
+  </div>
+
+  <!-- On-page anchor target -->
+  <div class="section" id="triathlon-anchor">
+    <h2>Training for 70.3</h2>
+    <p>
+      Training for a Half Ironman takes months of consistent work across all three disciplines.
+      Most athletes follow a 20–24 week plan, building aerobic base before adding race-specific intensity.
+      For athletes in Utah, altitude training at elevation provides an added aerobic advantage on race day.
+    </p>
+    <p>
+      A typical week might look like: 3 swims, 3 bikes, 3 runs, and 1 brick workout (bike immediately
+      followed by a run to simulate race transitions). Recovery is equally important — overtraining
+      is the #1 reason athletes don't make it to the start line.
+    </p>
+  </div>
+
+  <!-- Embedded YouTube Video -->
+  <div class="section" id="video-section">
+    <h2>What Race Day Looks Like</h2>
+    <p>Watch what it's like to race an Ironman 70.3 from an athlete's perspective:</p>
+    <div class="video-wrapper">
+      <iframe
+        width="560" height="315"
+        src="https://www.youtube.com/embed/GCQhFMcBOLw"
+        title="Ironman 70.3 Race Day Experience"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </div>
+
+  <!-- Tableau Embed -->
+  <div class="section" id="tableau-section">
+    <h2>Ironman Performance Data</h2>
+    <p>Explore finish time distributions and trends across Ironman 70.3 races worldwide:</p>
+    <div class="tableau-wrapper">
+      <div class='tableauPlaceholder' id='viz1' style='position: relative'>
+        <noscript>
+          <a href='#'>
+            <img alt='Ironman Viz' src='https://public.tableau.com/static/images/IR/IRONMAN703WorldChampionship/Sheet1/1_rss.png' style='border: none' />
+          </a>
+        </noscript>
+        <object class='tableauViz' style='display:none;'>
+          <param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' />
+          <param name='embed_code_version' value='3' />
+          <param name='site_root' value='' />
+          <param name='name' value='IRONMAN703WorldChampionship/Sheet1' />
+          <param name='tabs' value='no' />
+          <param name='toolbar' value='yes' />
+          <param name='animate_transition' value='yes' />
+          <param name='display_static_image' value='yes' />
+          <param name='display_spinner' value='yes' />
+          <param name='display_overlay' value='yes' />
+          <param name='display_count' value='yes' />
+        </object>
+      </div>
+      <script type='text/javascript'>
+        var divElement = document.getElementById('viz1');
+        var vizElement = divElement.getElementsByTagName('object')[0];
+        vizElement.style.width='100%';vizElement.style.height='500px';
+        var scriptElement = document.createElement('script');
+        scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+        vizElement.parentNode.insertBefore(scriptElement, vizElement);
+      </script>
+    </div>
+  </div>
+
+  <!-- Footer nav -->
+  <div id="footer-nav">
+    <a href="#top-nav">↑ Back to Top</a>
+    <a href="index.html">Home</a>
+    <a href="app.html">Pace Calculator App</a>
+  </div>
+
+</body>
+</html>
